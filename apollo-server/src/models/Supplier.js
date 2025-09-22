@@ -22,6 +22,7 @@ const { Schema } = mongoose;
 const supplierSchema = new Schema({
   name: { type: String, required: true },
   number: { type: Number, required: true },
+  products: [{ type: mongoose.Schema.Types.ObjectId, ref: "Product" }]
   // supplierDetails: [supplierDetailsSchema],
   // // products: [productSchema]
   // products: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Product', required: false }],

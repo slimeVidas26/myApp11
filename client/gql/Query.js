@@ -98,6 +98,20 @@ query SupplierQuery {
     }
 }`
 
+export const GET_SUPPLIER_DETAILS = gql`
+  query GetSupplierDetails($id: ID!) {
+    supplier(id: $id) {
+      id
+      name
+      products {
+        id
+        name
+        price
+      }
+    }
+  }
+`
+
 
 
 

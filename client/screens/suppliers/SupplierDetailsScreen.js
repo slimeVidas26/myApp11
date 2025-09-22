@@ -5,8 +5,7 @@ import * as Localization from 'expo-localization';
 import { I18n } from 'i18n-js';
 import { translation } from "../../i18n/supportedLanguages";
 import { useQuery } from "@apollo/client";
-import { SUPPLIERS_QUERY } from "../../gql/Query";
-import { LoginScreen} from "../LoginScreen"
+import { GET_SUPPLIER_DETAILS } from '../../gql/Query';
 // import AddSupplier from '../../screens/ediDcreens/AddSupplierScreen';
 
 // Set the key-value pairs for the different languages you want to support.
@@ -22,9 +21,15 @@ const i18n = new I18n(translation);
 
   export const SupplierDetailsScreen = ({navigation , route}) => {
 
-    const { number, name } = route.params;
+    //const { number, name } = route.params;
+    const { supplierId } = route.params;
     console.log("route.params", route.params);
-    // const { loading, error, data } = useQuery(SUPPLIERS_QUERY);
+     const { loading, error, data } = useQuery(GET_SUPPLIER_DETAILS, {
+    variables: { id: supplierId },
+  });
+
+  if (loading) return <Text>Loading...</Text>;
+  if (error) return <Text>Error: {error.message}</Text>;
     // const [search, setSearch] = useState('');
     // const [filteredSuppliers, setFilteredSuppliers] = useState([]);
   
@@ -82,22 +87,23 @@ const i18n = new I18n(translation);
     //    </View>
     // );
 
-       return (
-        
-         <View style={styles.container}>
-        <Text style={{color: 'blue', fontSize: 30 , textAlign:'center'}} >Supplier Details Screen</Text>
-         <Text style={{color: 'green', fontSize: 30 , textAlign:'center'}}>number: {JSON.stringify(number)}</Text>
-         <Text style={{color: 'red', fontSize: 30 , textAlign:'center'}}>name: {JSON.stringify(name)}</Text>
-
-         {/* <FlatList
-                 data={products}
-                 keyExtractor={item => item.id}
-                 renderItem={({ item }) => (
-                   <SupplierItem products={item.products[0]} />
-                 )}
-               /> */}
-        </View>
-     );
+     return (
+    <View style={{ padding: 20 }}>
+      <Text style={{ fontSize: 20, fontWeight: "bold" }}>
+        {data.supplier.name}
+      </Text>
+      <FlatList
+        data={data.supplier.products}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => (
+          <View style={{ paddingVertical: 10, borderBottomWidth: 1 }}>
+            <Text>{item.name}</Text>
+            <Text>Price: {item.price}$</Text>
+          </View>
+        )}
+      />
+    </View>
+  );
    
   }
   

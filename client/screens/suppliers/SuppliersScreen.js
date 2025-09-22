@@ -6,7 +6,6 @@ import { I18n } from 'i18n-js';
 import { translation } from "../../i18n/supportedLanguages";
 import { useQuery } from "@apollo/client";
 import { SUPPLIERS_QUERY } from "../../gql/Query";
-import { LoginScreen} from "../LoginScreen"
 // import AddSupplier from '../../screens/ediDcreens/AddSupplierScreen';
 
 // Set the key-value pairs for the different languages you want to support.
@@ -32,19 +31,20 @@ const i18n = new I18n(translation);
     }, [data]);
 
 
-    const SupplierItem = ({ name, number , products }) => (
-       <TouchableOpacity
-        onPress={()=>navigation.navigate('SupplierDetails', {
-            number: number,
-            name: name,
-          })}
-      >
-      <View style={styles.item}>
-        <Text style={styles.name}>{name}</Text>
-        <Text style={styles.number}>{number}</Text>
-      </View>
-      </TouchableOpacity>
-    );
+    // const SupplierItem = ({ name, number , id }) => (
+    //    <TouchableOpacity
+    //     onPress={()=>navigation.navigate('SupplierDetails', {
+    //         number: number,
+    //         name: name,
+    //         id:id
+    //       })}
+    //   >
+    //   <View style={styles.item}>
+    //     <Text style={styles.name}>{name}</Text>
+    //     <Text style={styles.number}>{number}</Text>
+    //   </View>
+    //   </TouchableOpacity>
+    // );
   
     const handleSearch = (text) => {
       setSearch(text);
@@ -63,24 +63,23 @@ const i18n = new I18n(translation);
     if (error) return <Text>Error: {error.message}</Text>;
     
       return (
-        
-        <View style={styles.container}>
-       <TextInput
-          style={styles.searchBar}
-          placeholder="Search by name or number"
-          value={search}
-          onChangeText={handleSearch}
-        />
-  
-      <FlatList
-        data={filteredSuppliers}
-        keyExtractor={item => item.id}
-        renderItem={({ item }) => (
-          <SupplierItem name={item.name} number={item.number} />
-        )}
-      />
-       </View>
-    );
+    <FlatList
+      data={data.suppliers}
+      keyExtractor={(item) => item.id}
+      renderItem={({ item }) => (
+        <TouchableOpacity
+          onPress={() =>
+            navigation.navigate("SupplierDetails", { supplierId: item.id })
+          }
+        >
+          <View style={{ padding: 15, borderBottomWidth: 1 }}>
+            <Text>{item.name}</Text>
+            <Text>{item.number}</Text>
+          </View>
+        </TouchableOpacity>
+      )}
+    />
+  );
    
   }
   

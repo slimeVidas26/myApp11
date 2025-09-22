@@ -9,7 +9,7 @@ export const typeDefs = gql`
   type Query {
     products: [Product]
     product(id: ID!): Product
-    suppliers: [Supplier!]
+    suppliers: [Supplier!]!
     supplier(id: ID!): Supplier
     orders: [Order]
     order(id: ID!): Order
@@ -28,6 +28,7 @@ export const typeDefs = gql`
   }
 
   type Mutation {
+
     addProduct(
       name: String!,
       code: Int!,
@@ -35,17 +36,17 @@ export const typeDefs = gql`
       picture: String,
       price: Float,
       inStock: Float,
-      quantityPerBox: Int!,
+      quantityPerBox: Int,
       supplierId: ID!,
-      toto:String
-    ): Product
+    ): Product!
+
 
     addSupplier(
       name: String!,
       number: Int!,
       # supplierDetails: [SupplierDetailsInput]!,
       # products: [ProductInput]
-    ): Supplier
+    ): Supplier!
 
     addOrder(
       supplierId: ID!,
@@ -96,7 +97,7 @@ export const typeDefs = gql`
     name: String!
     number: Int!
     supplierDetails: [SupplierDetails]!
-    products: [Product]
+    products: [Product!]!
     orders: [Order]
   }
 
@@ -150,7 +151,6 @@ export const typeDefs = gql`
     inStock: Float
     quantityPerBox: Int!
     supplier: Supplier!
-    toto:String
   }
 
   input ProductInput {
