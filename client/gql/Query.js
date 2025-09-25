@@ -107,6 +107,10 @@ export const GET_SUPPLIER_DETAILS = gql`
         id
         name
         price
+        code
+        category
+        inStock
+        quantityPerBox
       }
     }
   }

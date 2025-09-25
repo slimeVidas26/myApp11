@@ -22,7 +22,7 @@ const i18n = new I18n(translation);
   export const SupplierDetailsScreen = ({navigation , route}) => {
 
     //const { number, name } = route.params;
-    const { supplierId } = route.params;
+    const { supplierId  } = route.params;
     console.log("route.params", route.params);
      const { loading, error, data } = useQuery(GET_SUPPLIER_DETAILS, {
     variables: { id: supplierId },
@@ -89,16 +89,20 @@ const i18n = new I18n(translation);
 
      return (
     <View style={{ padding: 20 }}>
-      <Text style={{ fontSize: 20, fontWeight: "bold" }}>
+      <Text style={{ fontSize: 30,color:"blue" ,fontWeight: "bold",textAlign:"center", marginBottom: 20 }}>
         {data.supplier.name}
       </Text>
       <FlatList
         data={data.supplier.products}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
-          <View style={{ paddingVertical: 10, borderBottomWidth: 1 }}>
-            <Text>{item.name}</Text>
-            <Text>Price: {item.price}$</Text>
+          <View style={styles.item}>
+            <Text style={styles.name}>{item.name}</Text>
+            <Text style={styles.price}>Price: {item.price}$</Text>
+            <Text style={styles.number}>Code: {item.code}</Text>
+            <Text style={styles.number}>Category: {item.category}</Text>
+            <Text style={styles.number}>In Stock: {item.inStock}</Text>
+            <Text style={styles.number}>Quantity Per Box: {item.quantityPerBox}</Text>
           </View>
         )}
       />
@@ -149,6 +153,10 @@ const i18n = new I18n(translation);
       fontWeight: 'bold',
     },
     number: {
+      fontSize: 20,
+      color: '#555',
+    },
+     price: {
       fontSize: 20,
       color: '#555',
     },

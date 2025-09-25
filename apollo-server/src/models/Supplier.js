@@ -22,14 +22,14 @@ const { Schema } = mongoose;
 const supplierSchema = new Schema({
   name: { type: String, required: true },
   number: { type: Number, required: true },
-  products: [{ type: mongoose.Schema.Types.ObjectId, ref: "Product" }]
+  products: [{ type: mongoose.Schema.Types.ObjectId, ref: "Product" , required: false}],
   // supplierDetails: [supplierDetailsSchema],
   // // products: [productSchema]
   // products: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Product', required: false }],
-  // orders: [{
-  //   type: mongoose.Schema.Types.ObjectId,
-  //   ref: 'Order',
-  // }],
+   orders: [{
+     type: mongoose.Schema.Types.ObjectId,
+     ref: 'Order', required: false 
+   }],
 });
 
 

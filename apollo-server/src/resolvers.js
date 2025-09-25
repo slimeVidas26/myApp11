@@ -45,10 +45,6 @@ const dateScalar = new GraphQLScalarType({
 
 console.log(Date.now())
 
-
-
-
-
 // GraphQL Resolvers
 export const resolvers = {
 
@@ -242,6 +238,7 @@ export const resolvers = {
 
   Mutation: {
 
+
      // Mutation to add a user
      addUser: async (_, { username, password }) => {
       // Hash the password before storing it
@@ -344,110 +341,67 @@ export const resolvers = {
     //   }
     // },
 
-    //  addSupplier: async (_, { name, number}) => {
-    //   try {
-    //     // Check if supplier with the given  name or number already exists
-    //     const existingSupplier = await Supplier.findOne({
-    //       number
-    //       // $or: [
-    //       //   { name : name },
-    //       //   { number: number }
-    //       // ]
-    //     })
+      addSupplier: async (_, { name, number}) => {
+       try {
+         // Check if supplier with the given  name or number already exists
+         const existingSupplier = await Supplier.findOne({
+           
+            $or: [
+              { name : name },
+              { number: number }
+            ]
+         })
 
-    //     if (!existingSupplier) {
-    //       const newSupplier = new Supplier({
-    //         name,
-    //         number,
-    //         // supplierDetails,
-    //         // products,
-    //         // orders
-    //       });
+         if (!existingSupplier) {
+           const newSupplier = new Supplier({
+             name,
+             number,
+              products: [],
+              orders: []
+           });
     
-    //       await newSupplier.save();
-    //       console.log('Supplier added successfully:', newSupplier);
+           await newSupplier.save();
+           console.log('Supplier added successfully:', newSupplier);
     
-    //       return newSupplier;
+           return newSupplier;
 
-    //     }
-    //     else {
-    //       console.log(`supplier ${existingSupplier.name} with number ${existingSupplier.number}  already exists`)
-    //     }
-    //   } catch (error) {
-    //     console.error('Error adding supplier:', error);
-    //     throw error;
-    //   }
-    // },
+         }
+         else {
+           console.log(`supplier ${existingSupplier.name} with number ${existingSupplier.number}  already exists`)
+         }
+       } catch (error) {
+         console.error('Error adding supplier:', error);
+         throw error;
+       }
+     },
 
-    addSupplier: async (_, { name, number }) => {
-      const supplier = new Supplier({ name, number, products: [] });
-      await supplier.save();
-      return supplier;
-    },
-
-    // addProduct: async (_, { name,  code, quantityPerBox, supplierId  }) => {
-    //   try {
-    //     // Check if product with the given code  already exists
-    //     const existingProduct = await Product.findOne({ code })
-    //     console.log("existingProduct", existingProduct)
-
-    //     if (!existingProduct) {
-    //       const product = new Product({ name, code, quantityPerBox, supplier: supplierId });
-    //       product.toto = "toto"
-    //       console.log("product from addProduct" , product)
-    //       await product.save();
-
-    //       // Find the supplier and update the products array
-    //       const supplier = await Supplier.findById(supplierId);
-    //       if (!supplier) {
-    //         throw new Error('Supplier not found');
-    //       }
-
-    //       supplier.products.push(product);
-    //       await supplier.save();
-    //       console.log('product added success', product)
-    //       return product;
-    //     }
-    //     else {
-    //       console.log(`product ${existingProduct.name} with code ${existingProduct.code}  already exists`)
-    //     }
-    //   } catch (error) {
-    //     console.error('Error adding product:', error);
-    //     throw error;
-    //   }
-    // },
-
-    //  addProduct: async (_, { supplierId, name, price }) => {
-    //   const product = new Product({ name, price });
-    //   await product.save();
-
-    //   const supplier = await Supplier.findById(supplierId);
-    //   if (!supplier) throw new Error("Supplier not found");
-    //   supplier.products.push(product);
-    //   await supplier.save();
-
-    //   return product;
-    // },
-     addProduct: async (_, { supplierId, name, price }) => {
+    
+  addProduct: async (_, {  name,code, price ,quantityPerBox , inStock ,picture , category , supplierId   }) => {
   const supplier = await Supplier.findById(supplierId);
   if (!supplier) throw new Error("Supplier not found");
 
+   //Check if product with the given code  already exists
+   const existingProduct = await Product.findOne({ code })
+    console.log("existingProduct", existingProduct)
+
   // on passe bien supplierId lors de la création
-  const product = new Product({ name, price, supplier: supplierId });
-  await product.save();
-
-  supplier.products.push(product._id);
-  await supplier.save();
-
-  return product;
-},
+   if (!existingProduct) {
+         const product = new Product({ name,code, price ,quantityPerBox , inStock ,picture , category , supplier:supplierId });
+         console.log("product from addProduct" , product)
+         await product.save();
+   
+    const supplier = await Supplier.findById(supplierId);
+      if (!supplier) throw new Error("Supplier not found");
+       supplier.products.push(product);
+       await supplier.save();
   
 
-
-
-   
-
-    
+  return product;
+   } 
+  
+},
+  
+ 
     addOrder: async (_, { supplierId, orderProducts ,date ,  reference }) => {
       try {
 
@@ -744,8 +698,5 @@ export const resolvers = {
     }
 
   }
-
-
-
 }
 

@@ -32,11 +32,11 @@ export const typeDefs = gql`
     addProduct(
       name: String!,
       code: Int!,
-      category: String,
+      category: String!,
       picture: String,
-      price: Float,
+      price: Float!,
       inStock: Float,
-      quantityPerBox: Int,
+      quantityPerBox: Int!,
       supplierId: ID!,
     ): Product!
 
@@ -144,12 +144,12 @@ export const typeDefs = gql`
   type Product {
     id: ID!
     name: String!
-    code: String!
+    code: String
     category: String
     picture: String
     price: Float
     inStock: Float
-    quantityPerBox: Int!
+    quantityPerBox: Int
     supplier: Supplier!
   }
 

@@ -72,9 +72,11 @@ const i18n = new I18n(translation);
             navigation.navigate("SupplierDetails", { supplierId: item.id })
           }
         >
-          <View style={{ padding: 15, borderBottomWidth: 1 }}>
-            <Text>{item.name}</Text>
-            <Text>{item.number}</Text>
+
+          <View style={styles.item}>
+            <Text style={styles.name}>{item.name}</Text>
+            <Text style={styles.number}>{item.number}</Text>
+
           </View>
         </TouchableOpacity>
       )}
