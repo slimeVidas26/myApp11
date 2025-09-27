@@ -29,16 +29,18 @@ export const typeDefs = gql`
 
   type Mutation {
 
-    addProduct(
+     addProduct(
       name: String!,
       code: Int!,
       category: String!,
-      picture: String,
       price: Float!,
-      inStock: Float,
+       picture: String!,
+       inStock: Float,
       quantityPerBox: Int!,
-      supplierId: ID!,
-    ): Product!
+       supplierId: ID!
+       ): Product!
+
+    
 
 
     addSupplier(
@@ -146,7 +148,7 @@ export const typeDefs = gql`
     name: String!
     code: String
     category: String
-    picture: String
+    picture: String!
     price: Float
     inStock: Float
     quantityPerBox: Int

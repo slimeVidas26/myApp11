@@ -375,6 +375,9 @@ export const resolvers = {
        }
      },
 
+
+    
+
     
   addProduct: async (_, {  name,code, price ,quantityPerBox , inStock ,picture , category , supplierId   }) => {
   const supplier = await Supplier.findById(supplierId);

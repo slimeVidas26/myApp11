@@ -1,5 +1,5 @@
 import React , {useState , useEffect} from 'react'
-import { TouchableOpacity,View, Text , FlatList,StyleSheet ,ActivityIndicator , TextInput} from 'react-native'
+import { TouchableOpacity,View, Text ,Image ,Dimensions,  FlatList,StyleSheet ,ActivityIndicator , TextInput} from 'react-native'
 
 import * as Localization from 'expo-localization';
 import { I18n } from 'i18n-js';
@@ -18,6 +18,8 @@ const i18n = new I18n(translation);
   i18n.enableFallback = true;
   // To see the fallback mechanism uncomment line below to force app to use Japanese language.
   // i18n.locale = 'ja';
+const { width } = Dimensions.get("window");
+const CARD_WIDTH = (width - 40) / 2; // marge pour 2 colonnes
 
   export const SupplierDetailsScreen = ({navigation , route}) => {
 
@@ -88,21 +90,29 @@ const i18n = new I18n(translation);
     // );
 
      return (
-    <View style={{ padding: 20 }}>
-      <Text style={{ fontSize: 30,color:"blue" ,fontWeight: "bold",textAlign:"center", marginBottom: 20 }}>
+    <View style={styles.supplierSection}>
+      <Text style={styles.supplierName}>
         {data.supplier.name}
       </Text>
       <FlatList
         data={data.supplier.products}
         keyExtractor={(item) => item.id}
-        renderItem={({ item }) => (
-          <View style={styles.item}>
-            <Text style={styles.name}>{item.name}</Text>
-            <Text style={styles.price}>Price: {item.price}$</Text>
-            <Text style={styles.number}>Code: {item.code}</Text>
-            <Text style={styles.number}>Category: {item.category}</Text>
-            <Text style={styles.number}>In Stock: {item.inStock}</Text>
-            <Text style={styles.number}>Quantity Per Box: {item.quantityPerBox}</Text>
+        
+        renderItem={({ item:product }) => (
+         
+            <View style={styles.productRow}>
+                <Image
+                  source={{uri: `http://192.168.1.176:4000/uploads/images/${product.picture}` }}
+                  style={styles.productImage}
+                />
+          <View style={styles.productInfo}>
+            <Text style={styles.productName}>{product.name}</Text>
+            <Text style={styles.productPrice}>Price: {product.price}$</Text>
+            <Text style={styles.productName}>Code: {product.code}</Text>
+            <Text style={styles.productName}>Category: {product.category}</Text>
+            <Text style={styles.productName}>In Stock: {product.inStock}</Text>
+            <Text style={styles.productName}>Quantity Per Box: {product.quantityPerBox}</Text>
+          </View>
           </View>
         )}
       />
@@ -112,52 +122,50 @@ const i18n = new I18n(translation);
   }
   
   const styles = StyleSheet.create({
+
+    supplierSection: {
+    marginBottom: 25,
+    paddingHorizontal: 10,
+  },
+  supplierName: {
+    fontSize: 20,
+    fontWeight: "bold",
+    marginBottom: 15,
+    color: "#333",
+  },
+  productRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: 15,
+    backgroundColor: "#fff",
+    borderRadius: 12,
+    padding: 10,
+    shadowColor: "#000",
+    shadowOpacity: 0.05,
+    shadowRadius: 3,
+    elevation: 2,
+  },
+  productImage: {
+    width: 70,
+    height: 70,
+    borderRadius: 8,
+    marginRight: 15,
+    resizeMode: "cover",
+    backgroundColor: "#f0f0f0",
+  },
+
   
-    searchBar: {
-      height: 60,
-      borderColor: 'gray',
-      borderWidth: 1,
-      borderRadius: 15,
-      paddingLeft: 10,
-      margin: 10,
-      fontSize:20
-    },
-    
-    
-    container: {
-      flex: 1,
-      padding: 8,
-      flexDirection: "column", // main axis
-      justifyContent: "center", // main axis
-      //alignItems: "center", // cross axis
-      //backgroundColor: colors.background_dark
-    },
-  
-    flatList: {
-      //width: '100%',
-      marginTop: 14,
-      alignSelf: "stretch",
-    },
-    item: {
-      //width: '100%',
-      backgroundColor:'#d3d3d3',
-      padding: 20,
-      borderBottomWidth: 1,
-      borderBottomColor: '#ccc',
-      borderRadius:15,
-      alignItems:"center",
-      marginBottom:10
-    },
-    name: {
-      fontSize: 25,
-      fontWeight: 'bold',
-    },
-    number: {
-      fontSize: 20,
-      color: '#555',
-    },
-     price: {
-      fontSize: 20,
-      color: '#555',
-    },
+  productInfo: {
+    flex: 1,
+  },
+  productName: {
+    fontSize: 16,
+    fontWeight: "600",
+    color: "#222",
+    marginBottom: 4,
+  },
+  productPrice: {
+    fontSize: 14,
+    color: "#666",
+  },
   });
