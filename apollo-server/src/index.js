@@ -13,7 +13,7 @@ console.info('📚 Connected to db', db?.connections[0]?._connectionString);
 
 const server = new ApolloServer({ typeDefs, resolvers });
 const { url } = await startStandaloneServer(server, {
-    listen: { port: 4004 },
+    listen: { port: 4005 },
 
 });
 

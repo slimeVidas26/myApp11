@@ -102,9 +102,10 @@ const CARD_WIDTH = (width - 40) / 2; // marge pour 2 colonnes
          
             <View style={styles.productRow}>
                 <Image
-                  source={{uri: `http://192.168.1.176:4000/uploads/images/${product.picture}` }}
+                  source={{uri: `http://192.168.1.176:4005/uploads/images/${product.picture}` }}
                   style={styles.productImage}
                 />
+                
           <View style={styles.productInfo}>
             <Text style={styles.productName}>{product.name}</Text>
             <Text style={styles.productPrice}>Price: {product.price}$</Text>
